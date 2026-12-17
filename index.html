@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGL 2D Parking Garage Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page-container">
+        <header class="page-header">
+            <h1>2D Parking Garage Simulation (Entry &amp; Exit)</h1>
+            <p class="subtitle">WebGL 1.0 &middot; 2D homogeneous transformations</p>
+        </header>
+
+        <section class="card simulation-card">
+            <div class="status-bar" aria-live="polite">
+                <div class="status-metrics">
+                    <span class="metric">Total: <strong id="stat-total">8</strong></span>
+                    <span class="metric">Occupied: <strong id="stat-occupied">3</strong></span>
+                    <span class="metric">Free: <strong id="stat-free">5</strong></span>
+                    <span class="metric">Queue: <strong id="stat-queue">0</strong></span>
+                </div>
+                <div class="status-message" id="status-message">Ready</div>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="gl-canvas" width="880" height="540"></canvas>
+                <div class="canvas-overlay" id="canvas-overlay" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <section class="card controls-card">
+            <div class="controls-grid">
+                <div class="control-group">
+                    <h2 class="group-title">Garage Actions</h2>
+                    <div class="button-row">
+                        <button type="button" id="btn-enter" class="btn btn-primary">Enter Car</button>
+                        <button type="button" id="btn-exit" class="btn">Exit Car</button>
+                        <button type="button" id="btn-auto-sim" class="btn">Auto Sim</button>
+                        <button type="button" id="btn-reset" class="btn">Reset</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h2 class="group-title">Barrier Gates (Pivot Control)</h2>
+                    <div class="button-row">
+                        <button type="button" id="btn-open-entry" class="btn">Open Entry</button>
+                        <button type="button" id="btn-close-entry" class="btn">Close Entry</button>
+                        <button type="button" id="btn-open-exit" class="btn">Open Exit</button>
+                        <button type="button" id="btn-close-exit" class="btn">Close Exit</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h2 class="group-title">Simulation Speed</h2>
+                    <div class="button-row">
+                        <button type="button" id="btn-speed-1x" class="btn active">1x</button>
+                        <button type="button" id="btn-speed-2x" class="btn">2x</button>
+                    </div>
+                    <p class="control-hint">Click any free slot to enter a car there, or any occupied slot to exit.</p>
+                </div>
+            </div>
+
+            <div class="slots-section">
+                <h2 class="group-title">Parking Slots (P1&ndash;P8)</h2>
+                <div class="slots-grid" id="slots-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
